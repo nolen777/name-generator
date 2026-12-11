@@ -34,11 +34,13 @@ jobs:
       - name: Deploy
         if: success()
         env:
+          DO_FUNCTIONS_ACCESS_KEY: ${{ secrets.DO_FUNCTIONS_ACCESS_KEY }}
           DIGITALOCEAN_ACCESS_KEY_ID: ${{ secrets.DIGITALOCEAN_ACCESS_KEY_ID }}
           DIGITALOCEAN_SECRET_KEY: ${{ secrets.DIGITALOCEAN_SECRET_KEY }}
         run: |
           # Install on fresh runners and upgrade stale support on reused runners.
           doctl serverless install
           doctl serverless upgrade
-          doctl serverless connect eagle0
+          doctl serverless connect fn-8108a161-aced-4eb2-b5e0-e48aa6b1f464 \
+            --access-key "${DO_FUNCTIONS_ACCESS_KEY:?Set DO_FUNCTIONS_ACCESS_KEY}"
           doctl serverless deploy .
